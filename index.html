@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>DALTON'S ATOMIC TUTORIALS CBT APP</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="brand">⚛ DALTON'S ATOMIC TUTORIALS</div><small>COMPUTER-BASED TESTING</small></div>
+    <div class="top-actions"><button id="themeBtn" class="ghost">☼ Theme</button><button id="logoutBtn" class="ghost hidden">Log out</button></div>
+  </header>
+  <main class="container">
+    <section id="authView" class="panel auth-panel">
+      <h1>Welcome to your CBT portal</h1><p class="muted">Log in or create a student account to continue.</p>
+      <div class="tabs"><button class="tab active" data-tab="login">Log in</button><button class="tab" data-tab="register">Student registration</button></div>
+      <form id="authForm">
+        <label>Username<input id="username" minlength="3" required autocomplete="username"></label>
+        <label>Password<input id="password" type="password" minlength="8" required autocomplete="current-password"></label>
+        <button class="primary full" id="authSubmit">Log in</button>
+      </form><p id="authError" class="error"></p>
+      <p class="hint">Teacher/admin accounts are created from the server configuration. Students can register here.</p>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="welcome"><div><p class="eyebrow">YOUR LEARNING SPACE</p><h1 id="welcomeTitle">Dashboard</h1><p class="muted" id="welcomeSub"></p></div><span class="pill" id="rolePill"></span></div>
+      <div id="adminPanel" class="hidden">
+        <div class="grid2">
+          <section class="panel"><h2>Create an examination</h2>
+            <form id="examForm" class="stack">
+              <label>Exam title<input id="examTitle" required placeholder="e.g. JAMB Chemistry - Chemical Bonding"></label>
+              <label>Instructions<textarea id="examInstructions" rows="2" placeholder="Read each question carefully..."></textarea></label>
+              <div class="grid2 compact">
+                <label>Duration (minutes)<input id="examDuration" type="number" min="1" value="30" required></label>
+                <label>Marks per question<input id="examMarks" type="number" min="0.5" step="0.5" value="1" required></label>
+              </div>
+              <label>Access mode<select id="accessMode"><option value="open">Open exam — no code required</option><option value="restricted">Restricted — code and password</option></select></label>
+              <label id="examPasswordWrap" class="hidden">Exam password<input id="examPassword" type="password" minlength="4"></label>
+              <label class="check"><input id="showResult" type="checkbox" checked> Allow students to see their score after submission</label>
+              <button class="primary">Create examination</button><p id="examNotice" class="notice"></p>
+            </form>
+          </section>
+          <section class="panel"><h2>Add a question</h2>
+            <form id="questionForm" class="stack">
+              <label>Choose examination<select id="questionExam" required></select></label>
+              <label>Question<textarea id="questionBody" rows="3" required placeholder="Type your question here"></textarea></label>
+              <div class="options-grid">
+                <label>Option A<input id="opt0" required></label><label>Option B<input id="opt1" required></label>
+                <label>Option C<input id="opt2" required></label><label>Option D<input id="opt3" required></label>
+              </div>
+              <label>Correct answer<select id="correctIndex"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></label>
+              <label>Explanation (optional)<textarea id="explanation" rows="2"></textarea></label>
+              <button class="primary">Save question</button><p id="questionNotice" class="notice"></p>
+            </form>
+          </section>
+        </div>
+        <section class="panel"><div class="section-heading"><h2>Examinations</h2><button id="refreshBtn" class="ghost">↻ Refresh</button></div><div id="examList"></div></section>
+        <section class="panel"><h2>Student results</h2><div id="resultsList"></div></section>
+      </div>
+
+      <div id="studentPanel" class="hidden">
+        <section class="panel"><h2>Available examinations</h2><div id="studentExamList"></div></section>
+        <section class="panel"><h2>My results</h2><div id="myResults"></div></section>
+      </div>
+
+      <section class="panel chat-panel"><div class="section-heading"><div><h2>Classroom chat</h2><p class="muted">Class announcements and academic discussion</p></div><span class="pill">Live chat</span></div>
+        <div id="chatMessages" class="chat-messages"></div>
+        <form id="chatForm" class="chat-compose"><input id="chatInput" maxlength="1000" placeholder="Write a classroom message..." required><button class="primary">Send</button></form>
+        <p class="hint">Use the room respectfully. Do not share private information or passwords.</p>
+      </section>
+    </section>
+
+    <section id="examView" class="hidden">
+      <div class="exam-head"><div><p class="eyebrow">EXAMINATION IN PROGRESS</p><h1 id="takingTitle"></h1><p class="muted" id="takingInstructions"></p></div><div class="timer" id="timer">30:00</div></div>
+      <section class="panel">
+        <div class="progress-row"><span id="questionCount"></span><span id="answeredCount"></span></div><div class="progress"><div id="progressFill"></div></div>
+        <div id="questionArea"></div>
+        <div class="exam-controls"><button id="prevBtn" class="ghost">← Previous</button><button id="nextBtn" class="primary">Next →</button><button id="submitExamBtn" class="danger">Submit exam</button></div>
+      </section>
+      <div id="questionNav" class="question-nav"></div>
+    </section>
+    <p id="globalError" class="error"></p>
+  </main>
+  <footer>© <span id="year"></span> Dalton's Atomic Tutorials · Learn. Practise. Excel.</footer>
+  <script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
